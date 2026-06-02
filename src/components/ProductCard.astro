@@ -1,0 +1,45 @@
+---
+import type { Product } from "../data/products";
+import { useTranslations, localizePath } from "../i18n/utils";
+
+export interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+---
+
+<a
+  href={localizePath(locale, `/products/${product.slug}/`)}
+  class="block bg-white border border-border hover:border-accent transition-colors group"
+>
+  <div class="aspect-[4/3] bg-stone-100 flex items-center justify-center overflow-hidden">
+    <img
+      src={product.image}
+      alt={`${product.model} Anchor Pull-Out Tester`}
+      class="w-full h-full object-contain p-4"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="p-4">
+    <div class="flex items-center justify-between mb-1">
+      <h3 class="font-bold text-brand-900 text-sm">
+        {product.model}
+      </h3>
+      {product.isBestSeller && (
+        <span class="text-[10px] bg-accent/10 text-accent font-semibold px-2 py-0.5">
+          {__("product.bestSeller")}
+        </span>
+      )}
+    </div>
+    <p class="text-xs text-text-muted mb-3">
+      {product.capacity} · {product.boltRange}
+    </p>
+    <span class="text-accent group-hover:text-accent-hover text-xs font-bold transition-colors">
+      {__("product.learnMore")}
+    </span>
+  </div>
+</a>

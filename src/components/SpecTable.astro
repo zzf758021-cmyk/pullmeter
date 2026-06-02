@@ -1,0 +1,58 @@
+---
+import type { Product } from "../data/products";
+import { useTranslations, localizePath } from "../i18n/utils";
+
+export interface Props {
+  products: Product[];
+  showQuote?: boolean;
+}
+
+const { products, showQuote = true } = Astro.props;
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+---
+
+<div class="overflow-x-auto">
+  <table class="w-full text-sm border-collapse">
+    <thead>
+      <tr class="bg-brand-900 text-white">
+        <th class="text-left py-3 px-4 font-bold text-xs uppercase tracking-wider">{__("spec.model")}</th>
+        <th class="py-3 px-4 font-bold text-xs uppercase tracking-wider">{__("spec.capacity")}</th>
+        <th class="py-3 px-4 font-bold text-xs uppercase tracking-wider hidden sm:table-cell">{__("spec.boltRange")}</th>
+        <th class="py-3 px-4 font-bold text-xs uppercase tracking-wider hidden md:table-cell">{__("spec.display")}</th>
+        <th class="py-3 px-4 font-bold text-xs uppercase tracking-wider hidden lg:table-cell">{__("spec.weight")}</th>
+        {showQuote && <th class="py-3 px-4 font-bold text-xs uppercase tracking-wider"></th>}
+      </tr>
+    </thead>
+    <tbody>
+      {products.map((p, i) => (
+        <tr class={`border-b border-border ${i % 2 === 0 ? "bg-white" : "bg-bg"}`}>
+          <td class="py-3 px-4">
+            <a href={localizePath(locale, `/products/${p.slug}/`)} class="font-bold text-brand-900 hover:text-accent transition-colors">
+              {p.model}
+            </a>
+            {p.isBestSeller && (
+              <span class="ml-2 text-[10px] bg-accent/10 text-accent font-semibold px-1.5 py-0.5">
+                {__("product.bestSeller")}
+              </span>
+            )}
+          </td>
+          <td class="py-3 px-4 text-center font-mono text-xs">{p.capacity}</td>
+          <td class="py-3 px-4 text-center font-mono text-xs hidden sm:table-cell">{p.boltRange}</td>
+          <td class="py-3 px-4 text-center hidden md:table-cell">{p.display}</td>
+          <td class="py-3 px-4 text-center font-mono text-xs hidden lg:table-cell">{p.weight}</td>
+          {showQuote && (
+            <td class="py-3 px-4 text-center">
+              <a
+                href={`${localizePath(locale, "/contact/")}?product=${encodeURIComponent(p.model)}`}
+                class="text-accent hover:text-accent-hover font-bold text-xs transition-colors"
+              >
+                {__("spec.quote")}
+              </a>
+            </td>
+          )}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

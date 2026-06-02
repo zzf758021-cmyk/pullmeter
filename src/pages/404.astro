@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { useTranslations, localizePath } from "../i18n/utils";
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+---
+
+<BaseLayout
+  title={__("404.seoTitle")}
+  description={__("404.seoDesc")}
+>
+  <section class="py-24 text-center bg-bg">
+    <div class="max-w-lg mx-auto px-4">
+      <div class="text-6xl font-extrabold text-brand-900 mb-4">404</div>
+      <h1 class="text-xl font-bold text-brand-900 mb-2">{__("404.heading")}</h1>
+      <p class="text-text-muted text-sm mb-8">
+        {__("404.body")}
+      </p>
+      <div class="flex gap-3 justify-center">
+        <a href={localizePath(locale, "/")} class="bg-accent hover:bg-accent-hover text-white font-bold px-6 py-2.5 text-sm transition-colors">
+          {__("404.backHome")}
+        </a>
+        <a href={localizePath(locale, "/contact/")} class="border border-border hover:border-accent text-text font-medium px-6 py-2.5 text-sm transition-colors">
+          {__("404.contactUs")}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import SpecTable from "../../components/SpecTable.astro";
+import CtaBanner from "../../components/CtaBanner.astro";
+import { getProductBySlug, getAllSlugs, getLocalizedFeatures, getLocalizedAccessories } from "../../data/products";
+import { useTranslations } from "../../i18n/utils";
+
+export async function getStaticPaths() {
+  return getAllSlugs().map((slug: string) => ({ params: { model: slug } }));
+}
+
+const { model } = Astro.params;
+const product = getProductBySlug(model!);
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+
+if (!product) {
+  return Astro.redirect("/404");
+}
+---
+
+<BaseLayout
+  title={__("detail.seoTitle").replace("{model}", product.model).replace("{capacity}", product.capacity)}
+  description={__("detail.seoDesc").replace("{model}", product.model).replace("{capacity}", product.capacity).replace("{boltRange}", product.boltRange).replace("{display}", product.display)}
+>
+  <!-- Product Header -->
+  <section class="py-12 bg-white border-b border-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+        <!-- Image -->
+        <div class="aspect-[4/3] bg-stone-100 flex items-center justify-center border border-border">
+          <img
+            src={product.image}
+            alt={__("detail.imageAlt").replace("{model}", product.model)}
+            class="w-full h-full object-contain p-6"
+          />
+        </div>
+
+        <!-- Info -->
+        <div>
+          <p class="text-accent text-xs tracking-[0.2em] uppercase mb-2">
+            {__("detail.badge")}
+          </p>
+          <h1 class="text-3xl font-extrabold text-brand-900 mb-1">
+            {product.model}
+          </h1>
+          <p class="text-text-muted text-sm mb-6">
+            {product.capacity} · {__("detail.boltRangeLabel")}: {product.boltRange}
+          </p>
+
+          {product.isBestSeller && (
+            <span class="inline-block bg-accent/10 text-accent text-xs font-bold px-3 py-1 mb-6">
+              {"\u{1F3C6}"} {__("product.bestSeller")}
+            </span>
+          )}
+
+          <!-- Key specs -->
+          <div class="grid grid-cols-3 gap-3 mb-8 bg-bg p-4">
+            <div>
+              <div class="text-xs text-text-muted uppercase">{__("detail.capacityLabel")}</div>
+              <div class="font-bold text-sm font-mono">{product.capacity}</div>
+            </div>
+            <div>
+              <div class="text-xs text-text-muted uppercase">{__("detail.boltRangeLabel")}</div>
+              <div class="font-bold text-sm font-mono">{product.boltRange}</div>
+            </div>
+            <div>
+              <div class="text-xs text-text-muted uppercase">{__("detail.displayLabel")}</div>
+              <div class="font-bold text-sm">{product.display}</div>
+            </div>
+            <div>
+              <div class="text-xs text-text-muted uppercase">{__("detail.weightLabel")}</div>
+              <div class="font-bold text-sm font-mono">{product.weight}</div>
+            </div>
+            <div>
+              <div class="text-xs text-text-muted uppercase">{__("detail.dimensionsLabel")}</div>
+              <div class="font-bold text-sm font-mono">{product.dimensions}</div>
+            </div>
+          </div>
+
+          <a
+            href="#quote-form"
+            class="inline-block bg-accent hover:bg-accent-hover text-white font-bold px-8 py-3 text-sm transition-colors"
+          >
+            {__("detail.getQuoteFor")} {product.model} {__("detail.quoteSuffix")}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features & Accessories -->
+  <section class="py-12 bg-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Features -->
+        <div class="md:col-span-2">
+          <h2 class="text-xl font-extrabold text-brand-900 mb-4">{__("detail.featuresHeading")}</h2>
+          <ul class="space-y-2">
+            {getLocalizedFeatures(product, locale).map((f: string) => (
+              <li class="flex items-start gap-2 text-sm">
+                <span class="text-accent mt-0.5 shrink-0">{'✓'}</span>
+                {f}
+              </li>
+            ))}
+          </ul>
+
+          <h2 class="text-xl font-extrabold text-brand-900 mt-8 mb-4">{__("detail.certsHeading")}</h2>
+          <div class="flex gap-2">
+            {product.certifications.map((c: string) => (
+              <span class="bg-brand-900 text-white text-xs font-bold px-3 py-1">{c}</span>
+            ))}
+          </div>
+        </div>
+
+        <!-- Accessories -->
+        <div class="bg-white border border-border p-5">
+          <h2 class="text-lg font-extrabold text-brand-900 mb-3">
+            {__("detail.includedHeading")}
+          </h2>
+          <ul class="space-y-1.5">
+            {getLocalizedAccessories(product, locale).map((a: string) => (
+              <li class="text-xs text-text-muted flex items-start gap-2">
+                <span class="text-accent">{'•'}</span>
+                {a}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Spec Table -->
+  <section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-xl font-extrabold text-brand-900 mb-6">
+        {__("detail.compareHeading")}
+      </h2>
+      <SpecTable products={[product]} showQuote={false} />
+    </div>
+  </section>
+
+  <!-- Quote Form -->
+  <section id="quote-form" class="py-12 bg-bg">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-extrabold text-brand-900 mb-2 text-center">
+        {__("detail.interestedTitle")} {product.model}{__("detail.interestedSuffix")}
+      </h2>
+      <p class="text-text-muted text-sm text-center mb-8">
+        {__("detail.interestedDesc")}
+      </p>
+      <ContactForm defaultModel={product.model} />
+    </div>
+  </section>
+
+  <!-- Structured Data: Product Schema -->
+  <script type="application/ld+json" set:html={`{
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "${__("detail.jsonldName").replace("{model}", product.model)}",
+    "description": "${__("detail.jsonldDesc").replace("{capacity}", product.capacity).replace("{boltRange}", product.boltRange).replace("{display}", product.display)}",
+    "manufacturer": { "@type": "Organization", "name": "PullMeter" },
+    "image": "${new URL(product.image, Astro.site).href}",
+    "offers": { "@type": "Offer", "availability": "https://schema.org/InStock", "businessFunction": "https://purl.org/goodrelations/v1#ProvideService" }
+  }`} />
+
+  <CtaBanner />
+</BaseLayout>

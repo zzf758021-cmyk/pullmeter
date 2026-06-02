@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" fill="none">
+  <!-- Background -->
+  <rect width="1200" height="500" fill="#1c1917"/>
+  <!-- Gradient bar at top -->
+  <rect width="1200" height="4" fill="#f97316"/>
+  <!-- Product tester device illustration -->
+  <!-- Main body -->
+  <rect x="400" y="140" width="400" height="220" rx="12" fill="#292524"/>
+  <rect x="420" y="160" width="360" height="180" rx="8" fill="#44403c"/>
+  <!-- Display screen -->
+  <rect x="480" y="175" width="240" height="100" rx="6" fill="#1c1917"/>
+  <rect x="500" y="190" width="200" height="70" rx="4" fill="#0f172a"/>
+  <!-- Screen content - graph -->
+  <polyline points="520,240 560,220 600,230 640,200 680,210" stroke="#f97316" stroke-width="3" fill="none"/>
+  <!-- Buttons below screen -->
+  <circle cx="520" cy="300" r="10" fill="#f97316"/>
+  <circle cx="560" cy="300" r="10" fill="#57534e"/>
+  <circle cx="600" cy="300" r="10" fill="#57534e"/>
+  <rect x="620" y="292" width="80" height="16" rx="3" fill="#57534e"/>
+  <!-- Hydraulic cylinder (left side) -->
+  <rect x="340" y="220" width="60" height="160" rx="8" fill="#78716c"/>
+  <rect x="348" y="235" width="44" height="130" rx="4" fill="#a8a29e"/>
+  <!-- Top rod -->
+  <rect x="360" y="100" width="20" height="120" fill="#d6d3d1"/>
+  <rect x="370" y="80" width="40" height="20" rx="4" fill="#f97316"/>
+  <!-- Hydraulic hose -->
+  <path d="M340,280 Q300,280 300,320 Q300,360 400,360" stroke="#f97316" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <!-- Labels -->
+  <text x="600" y="350" text-anchor="middle" fill="#a8a29e" font-size="20" font-family="sans-serif" font-weight="700">HM SERIES</text>
+  <text x="600" y="380" text-anchor="middle" fill="#78716c" font-size="14" font-family="sans-serif">Digital Anchor Pull-Out Tester</text>
+  <!-- Decorative dots -->
+  <circle cx="200" cy="250" r="40" fill="#f97316" opacity="0.1"/>
+  <circle cx="1000" cy="200" r="60" fill="#f97316" opacity="0.08"/>
+  <circle cx="950" cy="350" r="30" fill="#f97316" opacity="0.12"/>
+</svg>

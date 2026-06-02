@@ -1,0 +1,89 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroBanner from "../components/HeroBanner.astro";
+import TrustBar from "../components/TrustBar.astro";
+import ProductCard from "../components/ProductCard.astro";
+import SpecTable from "../components/SpecTable.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import { products } from "../data/products";
+import { applications, getLocalizedApp } from "../data/applications";
+import { useTranslations, localizePath } from "../i18n/utils";
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+---
+
+<BaseLayout
+  title={__("home.seoTitle")}
+  description={__("home.seoDesc")}
+>
+  <!-- Hero -->
+  <HeroBanner />
+
+  <!-- Trust Bar -->
+  <TrustBar />
+
+  <!-- Products Grid -->
+  <section class="py-16 bg-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-accent text-xs tracking-[0.2em] uppercase text-center mb-2">
+        {__("home.productRange")}
+      </p>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-brand-900 text-center mb-10">
+        {__("home.fullSeries")}
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        {products.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Spec Table -->
+  <section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-accent text-xs tracking-[0.2em] uppercase text-center mb-2">
+        {__("home.quickCompare")}
+      </p>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-brand-900 text-center mb-10">
+        {__("home.techSpecs")}
+      </h2>
+      <SpecTable products={products} />
+    </div>
+  </section>
+
+  <!-- Applications -->
+  <section class="py-16 bg-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-accent text-xs tracking-[0.2em] uppercase text-center mb-2">
+        {__("home.whereUsed")}
+      </p>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-brand-900 text-center mb-10">
+        {__("home.appScenarios")}
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {applications.map((app) => {
+          const localized = getLocalizedApp(app, locale);
+          return (
+          <div class="bg-white border border-border p-6 text-center hover:border-accent transition-colors group">
+            <div class="text-3xl mb-3">{app.icon}</div>
+            <h3 class="font-bold text-brand-900 mb-2">{localized.title}</h3>
+            <p class="text-xs text-text-muted leading-relaxed">
+              {localized.description.slice(0, 100)}...
+            </p>
+          </div>
+        )})}
+      </div>
+      <div class="text-center mt-8">
+        <a
+          href={localizePath(locale, "/applications/")}
+          class="text-accent hover:text-accent-hover font-bold text-sm transition-colors"
+        >
+          {__("home.viewAllApps")}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <CtaBanner />
+</BaseLayout>

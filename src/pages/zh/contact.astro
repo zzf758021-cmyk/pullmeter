@@ -1,0 +1,83 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ContactForm from "../../components/ContactForm.astro";
+import { getSiteConfig } from "../../data/site-config";
+import { useTranslations } from "../../i18n/utils";
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+const config = getSiteConfig(locale);
+
+const defaultModel = Astro.url.searchParams.get("product") || undefined;
+const hoursLines = __("contact.hours").split("\n");
+---
+
+<BaseLayout
+  title={__("contact.seoTitle")}
+  description={__("contact.seoDesc")}
+>
+  <section class="py-16 bg-bg">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-accent text-xs tracking-[0.2em] uppercase mb-2">
+        {__("contact.badge")}
+      </p>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-brand-900 mb-4">
+        {__("contact.pageTitle")}
+      </h1>
+      <p class="text-text-muted text-sm mb-10">
+        {__("contact.pageDesc")}
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <!-- Form -->
+        <div class="lg:col-span-2 bg-white border border-border p-6">
+          <ContactForm defaultModel={defaultModel} />
+        </div>
+
+        <!-- Contact Info -->
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-bold text-brand-900 text-sm mb-1">{__("contact.emailLabel")}</h3>
+            <a
+              href={`mailto:${config.email}`}
+              class="text-accent hover:text-accent-hover text-sm transition-colors"
+            >
+              {config.email}
+            </a>
+          </div>
+          <div>
+            <h3 class="font-bold text-brand-900 text-sm mb-1">{__("contact.phoneLabel")}</h3>
+            <p class="text-text-muted text-sm">{config.phone}</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-brand-900 text-sm mb-1">{__("contact.whatsappLabel")}</h3>
+            <a
+              href={`https://wa.me/${config.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent hover:text-accent-hover text-sm transition-colors"
+            >
+              {__("contact.whatsappCTA")}
+            </a>
+          </div>
+          <div>
+            <h3 class="font-bold text-brand-900 text-sm mb-1">{__("contact.hoursLabel")}</h3>
+            <p class="text-text-muted text-sm">
+              {hoursLines.map((line, i) => (
+                <>
+                  {i > 0 && <br />}
+                  {line}
+                </>
+              ))}
+            </p>
+          </div>
+
+          <!-- Google Map Placeholder -->
+          <div class="aspect-[4/3] bg-stone-200 border border-border flex items-center justify-center text-text-muted text-xs">
+            {__("contact.mapPlaceholder")}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

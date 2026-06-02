@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import { applications, getLocalizedApp } from "../data/applications";
+import { useTranslations } from "../i18n/utils";
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+---
+
+<BaseLayout
+  title={__("applications.seoTitle")}
+  description={__("applications.seoDesc")}
+>
+  <section class="py-16 bg-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-accent text-xs tracking-[0.2em] uppercase mb-2">
+        {__("applications.badge")}
+      </p>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-brand-900 mb-4">
+        {__("applications.pageTitle")}
+      </h1>
+      <p class="text-text-muted text-sm max-w-2xl mb-10">
+        {__("applications.pageDesc")}
+      </p>
+
+      <div class="space-y-10">
+        {applications.map((app, i) => {
+          const localized = getLocalizedApp(app, locale);
+          return (
+          <div class={`grid grid-cols-1 md:grid-cols-2 gap-8 items-center ${i % 2 === 1 ? "md:flex-row-reverse" : ""}`}>
+            <div class={i % 2 === 1 ? "md:order-2" : ""}>
+              <div class="aspect-[4/3] bg-stone-100 border border-border flex items-center justify-center">
+                <img
+                  src={app.image}
+                  alt={`${localized.title} — Anchor Pull Test Application`}
+                  class="w-full h-full object-contain p-6"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <div class={i % 2 === 1 ? "md:order-1" : ""}>
+              <div class="text-3xl mb-3">{app.icon}</div>
+              <h2 class="text-xl font-extrabold text-brand-900 mb-3">{localized.title}</h2>
+              <p class="text-sm text-text-muted mb-4 leading-relaxed">
+                {localized.description}
+              </p>
+              <ul class="space-y-1.5">
+                {localized.useCases.map((uc) => (
+                  <li class="text-sm flex items-start gap-2">
+                    <span class="text-accent shrink-0">•</span>
+                    {uc}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )})}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title={__("applications.ctaTitle")}
+    subtitle={__("applications.ctaDesc")}
+  />
+</BaseLayout>

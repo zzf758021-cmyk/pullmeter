@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#F5F5F4"/>
+  <rect x="110" y="30" width="180" height="200" rx="4" fill="#D6D3D1" stroke="#78716C" stroke-width="2"/>
+  <circle cx="200" cy="110" r="35" fill="#A8A29E" stroke="#78716C" stroke-width="2"/>
+  <rect x="165" y="155" width="70" height="45" rx="2" fill="#78716C"/>
+  <rect x="130" y="240" width="140" height="14" rx="2" fill="#A8A29E"/>
+  <text x="200" y="278" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#1A1A2E">HM-30T</text>
+</svg>

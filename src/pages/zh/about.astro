@@ -1,0 +1,125 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaBanner from "../../components/CtaBanner.astro";
+import { getSiteConfig } from "../../data/site-config";
+import { useTranslations } from "../../i18n/utils";
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+const config = getSiteConfig(locale);
+---
+
+<BaseLayout
+  title={__("about.seoTitle")}
+  description={__("about.seoDesc")}
+>
+  <!-- Hero -->
+  <section class="bg-brand-900 text-white py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-stone-400 text-xs tracking-[0.2em] uppercase mb-2">
+        {__("about.badge")}
+      </p>
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-4">
+        {__("about.pageTitle")}
+      </h1>
+      <p class="text-stone-300 text-sm">
+        {config.tagline} — {config.description.slice(0, 150)}
+      </p>
+    </div>
+  </section>
+
+  <!-- Company Story -->
+  <section class="py-14 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-extrabold text-brand-900 mb-4">{__("about.storyHeading")}</h2>
+      <div class="prose prose-sm max-w-none text-text-muted space-y-4">
+        <p>{__("about.storyP1")}</p>
+        <p>{__("about.storyP2")}</p>
+        <p>{__("about.storyP3")}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Factory -->
+  <section class="py-14 bg-bg">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl font-extrabold text-brand-900 mb-6">
+        {__("about.facilityHeading")}
+      </h2>
+      <div class="aspect-[16/9] bg-stone-200 border border-border flex items-center justify-center text-text-muted text-sm max-w-2xl mx-auto">
+        {__("about.facilityPlaceholder")}
+      </div>
+      <p class="text-xs text-text-muted mt-3">
+        {__("about.facilityCaption")}
+      </p>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="py-14 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl font-extrabold text-brand-900 mb-8">
+        {__("about.certsHeading")}
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="border border-border p-6">
+          <div class="text-2xl font-extrabold text-brand-900 mb-1">ISO 9001</div>
+          <p class="text-xs text-text-muted">{__("about.certIso9001Label")}</p>
+        </div>
+        <div class="border border-border p-6">
+          <div class="text-2xl font-extrabold text-brand-900 mb-1">CE</div>
+          <p class="text-xs text-text-muted">{__("about.certCeLabel")}</p>
+        </div>
+        <div class="border border-border p-6">
+          <div class="text-2xl font-extrabold text-brand-900 mb-1">ISO 17025</div>
+          <p class="text-xs text-text-muted">{__("about.certIso17025Label")}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Promise -->
+  <section class="py-14 bg-bg">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-extrabold text-brand-900 mb-8 text-center">
+        {__("about.serviceHeading")}
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-border p-5 text-center">
+          <div class="text-lg font-bold text-brand-900 mb-1">{__("about.serviceResponse")}</div>
+          <p class="text-xs text-text-muted">{__("about.serviceResponseDesc")}</p>
+        </div>
+        <div class="bg-white border border-border p-5 text-center">
+          <div class="text-lg font-bold text-brand-900 mb-1">{__("about.serviceDirect")}</div>
+          <p class="text-xs text-text-muted">{__("about.serviceDirectDesc")}</p>
+        </div>
+        <div class="bg-white border border-border p-5 text-center">
+          <div class="text-lg font-bold text-brand-900 mb-1">{__("about.serviceShipping")}</div>
+          <p class="text-xs text-text-muted">{__("about.serviceShippingDesc")}</p>
+        </div>
+        <div class="bg-white border border-border p-5 text-center">
+          <div class="text-lg font-bold text-brand-900 mb-1">{__("about.serviceWarranty")}</div>
+          <p class="text-xs text-text-muted">{__("about.serviceWarrantyDesc")}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organization Schema -->
+  <script type="application/ld+json" set:html={`{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "PullMeter",
+    "url": "${config.url}",
+    "description": "${config.description}",
+    "email": "${config.email}",
+    "telephone": "${config.phone}",
+    "address": { "@type": "PostalAddress", "addressCountry": "${config.address.country}" }
+  }`} />
+
+  <CtaBanner
+    title={__("about.ctaTitle")}
+    subtitle={__("about.ctaSubtitle")}
+    primaryLabel={__("about.ctaLabel")}
+  />
+</BaseLayout>

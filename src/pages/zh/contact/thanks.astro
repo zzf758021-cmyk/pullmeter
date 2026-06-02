@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { useTranslations, localizePath } from "../../../i18n/utils";
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+---
+
+<BaseLayout
+  title={__("thanks.seoTitle")}
+  description={__("thanks.seoDesc")}
+>
+  <section class="py-24 text-center bg-bg">
+    <div class="max-w-lg mx-auto px-4">
+      <div class="text-4xl mb-4">{'✅'}</div>
+      <h1 class="text-2xl font-extrabold text-brand-900 mb-2">
+        {__("thanks.heading")}
+      </h1>
+      <p class="text-text-muted text-sm mb-6">
+        {__("thanks.body")}
+      </p>
+      <a href={localizePath(locale, "/")} class="text-accent hover:text-accent-hover font-bold text-sm transition-colors">
+        {__("thanks.backHome")}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

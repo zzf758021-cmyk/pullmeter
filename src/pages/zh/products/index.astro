@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProductCard from "../../../components/ProductCard.astro";
+import CtaBanner from "../../../components/CtaBanner.astro";
+import { products } from "../../../data/products";
+import { useTranslations } from "../../../i18n/utils";
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+---
+
+<BaseLayout
+  title={__("products.seoTitle")}
+  description={__("products.seoDesc")}
+>
+  <section class="py-16 bg-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-accent text-xs tracking-[0.2em] uppercase mb-2">
+        {__("products.badge")}
+      </p>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-brand-900 mb-4">
+        {__("products.pageTitle")}
+      </h1>
+      <p class="text-text-muted text-sm max-w-2xl mb-10">
+        {__("products.pageDesc")}
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {products.map((p) => <ProductCard product={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title={__("products.ctaTitle")}
+    subtitle={__("products.ctaDesc")}
+    primaryLabel={__("products.ctaLabel")}
+  />
+</BaseLayout>

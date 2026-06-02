@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" fill="none">
+  <rect width="1200" height="500" fill="#1c1917"/>
+  <rect width="1200" height="4" fill="#f97316"/>
+  <!-- Building silhouette -->
+  <rect x="300" y="80" width="200" height="380" rx="2" fill="#292524"/>
+  <rect x="310" y="80" width="180" height="15" rx="2" fill="#44403c"/>
+  <rect x="310" y="105" width="180" height="15" rx="2" fill="#44403c"/>
+  <rect x="310" y="130" width="180" height="15" rx="2" fill="#44403c"/>
+  <rect x="310" y="155" width="180" height="15" rx="2" fill="#44403c"/>
+  <rect x="310" y="180" width="180" height="15" rx="2" fill="#44403c"/>
+  <rect x="310" y="205" width="180" height="15" rx="2" fill="#44403c"/>
+  <rect x="310" y="230" width="180" height="15" rx="2" fill="#44403c"/>
+  <rect x="310" y="255" width="180" height="15" rx="2" fill="#44403c"/>
+  <rect x="310" y="280" width="180" height="15" rx="2" fill="#44403c"/>
+  <!-- Scaffolding -->
+  <rect x="530" y="100" width="8" height="360" fill="#57534e"/>
+  <rect x="600" y="100" width="8" height="360" fill="#57534e"/>
+  <rect x="670" y="100" width="8" height="360" fill="#57534e"/>
+  <rect x="530" y="150" width="148" height="6" fill="#78716c"/>
+  <rect x="530" y="250" width="148" height="6" fill="#78716c"/>
+  <rect x="530" y="350" width="148" height="6" fill="#78716c"/>
+  <!-- Worker on scaffold -->
+  <circle cx="580" cy="175" r="12" fill="#f97316"/>
+  <rect x="572" y="187" width="16" height="25" rx="3" fill="#f97316"/>
+  <rect x="560" y="212" width="8" height="30" rx="3" fill="#a8a29e"/>
+  <rect x="592" y="212" width="8" height="30" rx="3" fill="#a8a29e"/>
+  <!-- Tester device on wall -->
+  <rect x="545" y="290" width="30" height="40" rx="4" fill="#d6d3d1"/>
+  <circle cx="560" cy="305" r="6" fill="#1c1917"/>
+  <!-- Ground -->
+  <rect x="0" y="460" width="1200" height="40" fill="#292524"/>
+  <!-- Cranes in background -->
+  <rect x="780" y="200" width="6" height="260" fill="#44403c"/>
+  <rect x="750" y="195" width="66" height="8" rx="2" fill="#78716c"/>
+  <line x1="780" y1="215" x2="700" y2="100" stroke="#44403c" stroke-width="3"/>
+  <!-- Text -->
+  <text x="600" y="450" text-anchor="middle" fill="#a8a29e" font-size="20" font-family="sans-serif" font-weight="700">CONSTRUCTION QA</text>
+  <circle cx="250" cy="300" r="50" fill="#f97316" opacity="0.08"/>
+  <circle cx="950" cy="380" r="40" fill="#f97316" opacity="0.1"/>
+</svg>

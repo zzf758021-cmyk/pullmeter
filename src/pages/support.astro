@@ -1,0 +1,137 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import { useTranslations } from "../i18n/utils";
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+
+const downloads = [
+  { label: __("support.manual.hm3t"), href: "#", coming: true },
+  { label: __("support.manual.hm10t"), href: "#", coming: true },
+  { label: __("support.manual.hm30t"), href: "#", coming: true },
+  { label: __("support.manual.hm50t"), href: "#", coming: true },
+  { label: __("support.manual.hm100t"), href: "#", coming: true },
+  { label: __("support.manual.catalog"), href: "#", coming: true },
+];
+
+const certificates = [
+  { label: __("support.cert.ce"), href: "#", coming: true },
+  { label: __("support.cert.iso9001"), href: "#", coming: true },
+  { label: __("support.cert.iso17025"), href: "#", coming: true },
+];
+
+const faqs = [
+  { q: __("support.faq1.q"), a: __("support.faq1.a") },
+  { q: __("support.faq2.q"), a: __("support.faq2.a") },
+  { q: __("support.faq3.q"), a: __("support.faq3.a") },
+  { q: __("support.faq4.q"), a: __("support.faq4.a") },
+  { q: __("support.faq5.q"), a: __("support.faq5.a") },
+  { q: __("support.faq6.q"), a: __("support.faq6.a") },
+];
+---
+
+<BaseLayout
+  title={__("support.seoTitle")}
+  description={__("support.seoDesc")}
+>
+  <!-- Hero -->
+  <section class="bg-brand-900 text-white py-12">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-stone-400 text-xs tracking-[0.2em] uppercase mb-2">
+        {__("support.badge")}
+      </p>
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-2">
+        {__("support.pageTitle")}
+      </h1>
+      <p class="text-stone-300 text-sm">
+        {__("support.pageDesc")}
+      </p>
+    </div>
+  </section>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Downloads -->
+      <div class="md:col-span-2 space-y-10">
+        <!-- Manuals -->
+        <div>
+          <h2 class="text-xl font-extrabold text-brand-900 mb-4">{__("support.manualsHeading")}</h2>
+          <div class="space-y-2">
+            {downloads.map((d) => (
+              <a
+                href={d.coming ? "#" : d.href}
+                class={`flex items-center justify-between p-3 border ${
+                  d.coming
+                    ? "border-dashed border-border text-text-muted cursor-default"
+                    : "border-border hover:border-accent text-text hover:text-accent cursor-pointer transition-colors"
+                }`}
+              >
+                <span class="text-sm">{d.label}</span>
+                <span class="text-xs font-bold">{d.coming ? __("support.comingSoon") : __("support.download")}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Certificates -->
+        <div>
+          <h2 class="text-xl font-extrabold text-brand-900 mb-4">{__("support.certsHeading")}</h2>
+          <div class="space-y-2">
+            {certificates.map((c) => (
+              <a
+                href={c.coming ? "#" : c.href}
+                class={`flex items-center justify-between p-3 border ${
+                  c.coming
+                    ? "border-dashed border-border text-text-muted cursor-default"
+                    : "border-border hover:border-accent text-text hover:text-accent cursor-pointer transition-colors"
+                }`}
+              >
+                <span class="text-sm">{c.label}</span>
+                <span class="text-xs font-bold">{c.coming ? __("support.comingSoon") : __("support.download")}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <!-- Videos -->
+        <div>
+          <h2 class="text-xl font-extrabold text-brand-900 mb-4">{__("support.videosHeading")}</h2>
+          <div class="bg-stone-100 border border-dashed border-border p-6 text-center text-text-muted text-sm">
+            {__("support.videosPlaceholder")}
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div>
+        <h2 class="text-xl font-extrabold text-brand-900 mb-4">{__("support.faqHeading")}</h2>
+        <div class="space-y-3">
+          {faqs.map((faq) => (
+            <details class="border border-border group">
+              <summary class="p-3 text-sm font-bold text-brand-900 cursor-pointer hover:text-accent transition-colors select-none">
+                {faq.q}
+              </summary>
+              <p class="px-3 pb-3 text-xs text-text-muted leading-relaxed">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ Schema -->
+  <script type="application/ld+json" set:html={`{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [${faqs.map((faq) => `{"@type": "Question", "name": "${faq.q}", "acceptedAnswer": {"@type": "Answer", "text": "${faq.a}"}}`).join(",")}]
+  }`} />
+
+  <CtaBanner
+    title={__("support.ctaTitle")}
+    subtitle={__("support.ctaSubtitle")}
+    primaryLabel={__("support.ctaLabel")}
+  />
+</BaseLayout>

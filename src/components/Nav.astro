@@ -1,0 +1,116 @@
+---
+import { siteConfig } from "../data/site-config";
+import { useTranslations, localizePath, type TranslationKey } from "../i18n/utils";
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+
+const otherLocale = locale === "zh" ? "en" : "zh";
+const currentPath = Astro.url.pathname;
+const otherLocalePath = otherLocale === "zh"
+  ? `/zh${currentPath === "/" ? "/" : currentPath}`
+  : currentPath.replace(/^\/zh(?=\/|$)/, "") || "/";
+
+interface NavLink { key: TranslationKey; path: string; }
+
+const navLinks: NavLink[] = [
+  { key: "nav.home" as TranslationKey,         path: "/" },
+  { key: "nav.products" as TranslationKey,     path: "/products/" },
+  { key: "nav.applications" as TranslationKey, path: "/applications/" },
+  { key: "nav.about" as TranslationKey,        path: "/about/" },
+  { key: "nav.support" as TranslationKey,      path: "/support/" },
+  { key: "nav.contact" as TranslationKey,      path: "/contact/" },
+];
+---
+
+<nav class="bg-brand-900 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href={localizePath(locale, "/")} class="text-accent font-extrabold text-xl tracking-tight shrink-0">
+        {siteConfig.name}
+      </a>
+
+      <!-- Desktop: nav links -->
+      <div class="hidden md:flex items-center gap-6">
+        {navLinks.map((link) => (
+          <a
+            href={localizePath(locale, link.path)}
+            class="text-sm text-stone-300 hover:text-white transition-colors"
+          >
+            {__(link.key)}
+          </a>
+        ))}
+      </div>
+
+      <!-- Desktop: CTA + Language Switcher -->
+      <div class="hidden md:flex items-center gap-3">
+        <a
+          href={localizePath(locale, "/contact/")}
+          class="bg-accent hover:bg-accent-hover text-white font-bold text-sm px-5 py-2 transition-colors"
+        >
+          {__("nav.getQuote")}
+        </a>
+
+        <!-- Language Switcher -->
+        <a
+          href={otherLocalePath}
+          class="text-xs text-stone-400 hover:text-white border border-stone-600 hover:border-stone-400 px-2 py-1 transition-colors"
+          aria-label={__("nav.switchLabel")}
+          title={__("nav.switchLabel")}
+        >
+          {otherLocale === "zh" ? "中文" : "EN"}
+        </a>
+      </div>
+
+      <!-- Mobile: hamburger button -->
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden text-stone-300 hover:text-white p-2"
+        aria-label={__("nav.toggleMenu")}
+        type="button"
+      >
+        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4 border-t border-stone-700 mt-2 pt-4 space-y-3">
+      {navLinks.map((link) => (
+        <a
+          href={localizePath(locale, link.path)}
+          class="block text-stone-300 hover:text-white text-sm transition-colors"
+        >
+          {__(link.key)}
+        </a>
+      ))}
+      <a
+        href={localizePath(locale, "/contact/")}
+        class="block bg-accent hover:bg-accent-hover text-white text-center font-bold text-sm px-5 py-2 transition-colors"
+      >
+        {__("nav.getQuote")}
+      </a>
+
+      <!-- Mobile: Language Switcher -->
+      <a
+        href={otherLocalePath}
+        class="block text-center text-xs text-stone-400 hover:text-white border border-stone-600 hover:border-stone-400 px-2 py-1 transition-colors"
+      >
+        {otherLocale === "zh" ? "Switch to 中文" : "Switch to English"}
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script>
+  document.getElementById("mobile-menu-btn")?.addEventListener("click", () => {
+    document.getElementById("mobile-menu")?.classList.toggle("hidden");
+    document.getElementById("menu-icon-open")?.classList.toggle("hidden");
+    document.getElementById("menu-icon-close")?.classList.toggle("hidden");
+  });
+</script>

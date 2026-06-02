@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" fill="none">
+  <rect width="1200" height="500" fill="#1c1917"/>
+  <rect width="1200" height="4" fill="#f97316"/>
+  <!-- Bridge structure -->
+  <!-- Deck -->
+  <rect x="0" y="280" width="1200" height="20" rx="2" fill="#57534e"/>
+  <!-- Pylons -->
+  <rect x="200" y="60" width="30" height="220" rx="4" fill="#44403c"/>
+  <rect x="970" y="60" width="30" height="220" rx="4" fill="#44403c"/>
+  <!-- Cable stays -->
+  <line x1="215" y1="80" x2="400" y2="280" stroke="#78716c" stroke-width="3"/>
+  <line x1="215" y1="120" x2="500" y2="280" stroke="#78716c" stroke-width="3"/>
+  <line x1="215" y1="160" x2="550" y2="280" stroke="#78716c" stroke-width="3"/>
+  <line x1="985" y1="80" x2="800" y2="280" stroke="#78716c" stroke-width="3"/>
+  <line x1="985" y1="120" x2="700" y2="280" stroke="#78716c" stroke-width="3"/>
+  <line x1="985" y1="160" x2="650" y2="280" stroke="#78716c" stroke-width="3"/>
+  <!-- Main cable droop -->
+  <path d="M215,80 Q600,180 985,80" stroke="#a8a29e" stroke-width="4" fill="none"/>
+  <!-- Vertical suspenders -->
+  <line x1="350" y1="110" x2="350" y2="280" stroke="#78716c" stroke-width="2"/>
+  <line x1="480" y1="145" x2="480" y2="280" stroke="#78716c" stroke-width="2"/>
+  <line x1="600" y1="162" x2="600" y2="280" stroke="#78716c" stroke-width="2"/>
+  <line x1="720" y1="145" x2="720" y2="280" stroke="#78716c" stroke-width="2"/>
+  <line x1="850" y1="110" x2="850" y2="280" stroke="#78716c" stroke-width="2"/>
+  <!-- Water -->
+  <rect x="0" y="350" width="1200" height="150" fill="#0f172a"/>
+  <path d="M100,370 Q200,365 300,370 Q400,375 500,370 Q600,365 700,370 Q800,375 900,370 Q1000,365 1100,370" stroke="#1e3a5f" stroke-width="2" fill="none"/>
+  <path d="M150,390 Q250,385 350,390 Q450,395 550,390 Q650,385 750,390 Q850,395 950,390 Q1050,385 1150,390" stroke="#1e3a5f" stroke-width="2" fill="none"/>
+  <!-- Inspector on bridge -->
+  <circle cx="450" cy="266" r="10" fill="#f97316"/>
+  <rect x="444" y="255" width="12" height="25" rx="3" fill="#f97316"/>
+  <!-- Test equipment on deck -->
+  <rect x="500" y="255" width="35" height="25" rx="4" fill="#d6d3d1"/>
+  <circle cx="518" cy="265" r="5" fill="#1c1917"/>
+  <!-- Text -->
+  <text x="600" y="430" text-anchor="middle" fill="#a8a29e" font-size="20" font-family="sans-serif" font-weight="700">BRIDGE INSPECTION</text>
+  <circle cx="100" cy="200" r="45" fill="#f97316" opacity="0.08"/>
+  <circle cx="1000" cy="150" r="55" fill="#f97316" opacity="0.06"/>
+</svg>

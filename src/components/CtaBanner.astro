@@ -1,0 +1,52 @@
+---
+import { useTranslations, localizePath } from "../i18n/utils";
+import { siteConfig } from "../data/site-config";
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+
+const {
+  title = __("cta.defaultTitle"),
+  subtitle = __("cta.defaultSubtitle"),
+  primaryLabel = __("cta.sendInquiry"),
+  primaryHref = localizePath(locale, "/contact/"),
+  secondaryLabel = __("cta.whatsapp"),
+  secondaryHref = "",
+} = Astro.props;
+---
+
+<section class="bg-brand-900 text-white py-16">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-2xl md:text-3xl font-extrabold mb-3">
+      {title}
+    </h2>
+    <p class="text-stone-400 text-sm md:text-base mb-8 max-w-xl mx-auto">
+      {subtitle}
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a
+        href={primaryHref}
+        class="inline-block bg-accent hover:bg-accent-hover text-white font-bold px-8 py-3 text-sm transition-colors"
+      >
+        {primaryLabel} →
+      </a>
+      {secondaryLabel && (
+        <a
+          href={secondaryHref || `https://wa.me/${siteConfig.whatsapp}`}
+          class="inline-block border border-white/30 hover:border-white/60 text-white font-medium px-8 py-3 text-sm transition-colors"
+        >
+          {secondaryLabel}
+        </a>
+      )}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+import HeroCarousel from "./HeroCarousel.astro";
+import { useTranslations, localizePath } from "../i18n/utils";
+
+export interface Props {
+  title?: string;
+  subtitle?: string;
+  badge?: string;
+  imagePlaceholder?: boolean;
+}
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+
+const {
+  title = __("hero.title"),
+  subtitle = __("hero.subtitle"),
+  badge = __("hero.badge"),
+  imagePlaceholder = true,
+} = Astro.props;
+---
+
+<section class="relative overflow-hidden text-white">
+  <!-- Carousel as full-bleed background -->
+  <div class="absolute inset-0 z-0">
+    {imagePlaceholder && <HeroCarousel />}
+  </div>
+
+  <!-- Dark overlay for text readability -->
+  <div class="absolute inset-0 bg-gradient-to-b from-stone-900/60 via-stone-900/40 to-stone-900/70 z-[1]"></div>
+
+  <!-- Text content overlaid on carousel -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 md:py-44 lg:py-56 text-center">
+    <p class="text-stone-300 text-xs md:text-sm tracking-[0.2em] uppercase mb-4 drop-shadow">
+      {badge}
+    </p>
+    <h1 class="text-3xl md:text-5xl font-extrabold mb-4 drop-shadow-lg">
+      {title}
+    </h1>
+    <p class="text-stone-200 text-base md:text-lg max-w-2xl mx-auto mb-8 drop-shadow">
+      {subtitle}
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a
+        href={localizePath(locale, "/contact/")}
+        class="inline-block bg-accent hover:bg-accent-hover text-white font-bold px-8 py-3 text-sm transition-colors"
+      >
+        {__("hero.requestQuote")}
+      </a>
+      <a
+        href={localizePath(locale, "/products/")}
+        class="inline-block border border-white/40 hover:border-white/70 text-white font-medium px-8 py-3 text-sm transition-colors"
+      >
+        {__("hero.viewProducts")}
+      </a>
+    </div>
+  </div>
+</section>

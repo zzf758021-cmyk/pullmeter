@@ -1,0 +1,63 @@
+---
+import { siteConfig, getSiteConfig } from "../data/site-config";
+import { useTranslations, localizePath } from "../i18n/utils";
+
+const locale = (Astro.currentLocale || "en") as string;
+const __ = useTranslations(locale);
+const config = getSiteConfig(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-brand-950 text-stone-300 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <!-- Brand -->
+      <div>
+        <h3 class="text-accent font-extrabold text-lg mb-3">{siteConfig.name}</h3>
+        <p class="text-xs text-stone-400 leading-relaxed">
+          {config.description.slice(0, 120)}
+        </p>
+      </div>
+
+      <!-- Products -->
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">{__("footer.productsHeading")}</h4>
+        <ul class="space-y-1.5">
+          <li><a href={localizePath(locale, "/products/hm-3t/")} class="text-xs text-stone-400 hover:text-white transition-colors">{__("footer.hm3t")}</a></li>
+          <li><a href={localizePath(locale, "/products/hm-10t/")} class="text-xs text-stone-400 hover:text-white transition-colors">{__("footer.hm10t")}</a></li>
+          <li><a href={localizePath(locale, "/products/hm-30t/")} class="text-xs text-stone-400 hover:text-white transition-colors">{__("footer.hm30t")}</a></li>
+          <li><a href={localizePath(locale, "/products/hm-50t/")} class="text-xs text-stone-400 hover:text-white transition-colors">{__("footer.hm50t")}</a></li>
+          <li><a href={localizePath(locale, "/products/hm-100t/")} class="text-xs text-stone-400 hover:text-white transition-colors">{__("footer.hm100t")}</a></li>
+          <li><a href={localizePath(locale, "/products/")} class="text-xs text-accent hover:text-accent-hover transition-colors font-medium">{__("footer.viewAll")}</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">{__("footer.supportHeading")}</h4>
+        <ul class="space-y-1.5">
+          <li><a href={localizePath(locale, "/support/")} class="text-xs text-stone-400 hover:text-white transition-colors">{__("footer.userManuals")}</a></li>
+          <li><a href={localizePath(locale, "/support/")} class="text-xs text-stone-400 hover:text-white transition-colors">{__("footer.certificates")}</a></li>
+          <li><a href={localizePath(locale, "/support/")} class="text-xs text-stone-400 hover:text-white transition-colors">{__("footer.faq")}</a></li>
+          <li><a href={localizePath(locale, "/applications/")} class="text-xs text-stone-400 hover:text-white transition-colors">{__("footer.appCases")}</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="text-white font-bold text-sm mb-3">{__("footer.contactHeading")}</h4>
+        <ul class="space-y-1.5">
+          <li><a href={`mailto:${siteConfig.email}`} class="text-xs text-stone-400 hover:text-white transition-colors">{siteConfig.email}</a></li>
+          <li><span class="text-xs text-stone-400">{siteConfig.phone}</span></li>
+          <li><a href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener noreferrer" class="text-xs text-stone-400 hover:text-white transition-colors">{__("footer.whatsapp")}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-stone-700 mt-8 pt-6 text-center text-xs text-stone-500">
+      &copy; {year} {siteConfig.name}. {__("footer.rights")}.
+    </div>
+  </div>
+</footer>
